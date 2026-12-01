@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b08">
+<title>SACHIYA HEX // Free Fire Intelligence</title>
+<style>
+:root{--bg:#050b08;--panel:#09140e;--panel2:#0d1c13;--green:#39ff88;--green2:#12c96b;--muted:#8aa897;--line:rgba(57,255,136,.2);--red:#ff5364}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123d26 0,transparent 48%),var(--bg);color:#eafff1;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(57,255,136,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(57,255,136,.12) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+a{color:var(--green)}.wrap{width:min(1100px,92%);margin:auto;position:relative}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.logo{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--green);color:var(--green);box-shadow:0 0 18px #39ff8840;font-size:20px;transform:rotate(45deg);border-radius:8px}.logo span{transform:rotate(-45deg)}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;margin-top:3px}
+.status{font-size:11px;color:var(--green);border:1px solid var(--line);padding:8px 11px;border-radius:4px;letter-spacing:1px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px var(--green)}
+.hero{text-align:center;padding:64px 0 32px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:4px;font-weight:800}
+h1{font-size:clamp(38px,8vw,76px);line-height:1;margin:15px 0 12px;letter-spacing:-3px;text-shadow:0 0 28px #39ff8833}h1 span{color:var(--green)}
+.sub{color:var(--muted);max-width:620px;margin:0 auto;line-height:1.7;font-size:14px}
+.scanner{max-width:760px;margin:28px auto 0;background:linear-gradient(145deg,#0d1d13,#07100b);border:1px solid var(--line);padding:22px;border-radius:10px;box-shadow:0 20px 70px #0008,0 0 35px #39ff8810}
+.scan-label{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:2px;margin-bottom:12px}
+.inputrow{display:flex;gap:10px}.inputrow input{min-width:0;flex:1;background:#030805;border:1px solid #24583a;border-radius:5px;padding:16px;color:#fff;font-size:16px;outline:none;letter-spacing:1px}.inputrow input:focus{border-color:var(--green);box-shadow:0 0 0 3px #39ff8817}
+button{cursor:pointer;border:0;border-radius:5px;padding:0 24px;background:var(--green);color:#041008;font-weight:900;letter-spacing:1px;transition:.2s}button:hover{background:#8affb8;box-shadow:0 0 22px #39ff8855;transform:translateY(-1px)}button:disabled{opacity:.6;cursor:wait;transform:none}
+.hint{color:#718b7b;font-size:11px;margin-top:11px;text-align:left}
+#message{min-height:18px;color:var(--green);font-size:12px;margin-top:12px;text-align:left}
+.result{display:none;margin:22px auto 0;max-width:920px;animation:appear .45s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}.result-head h2{margin:0;font-size:18px;letter-spacing:1px}.demo-tag{font-size:9px;color:#ffd36a;border:1px solid #80652a;padding:6px 9px;border-radius:3px;letter-spacing:1.5px}
+.profile{display:grid;grid-template-columns:140px 1fr;gap:20px;background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:9px}
+.avatar{width:140px;height:140px;border-radius:7px;background:linear-gradient(145deg,#174c2d,#06130b);border:1px solid #2b7549;display:grid;place-items:center;font-size:58px;color:var(--green);position:relative;overflow:hidden}.avatar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#39ff8810 6px)}
+.playername{font-size:25px;font-weight:900;margin:4px 0}.uid{color:var(--muted);font-size:12px;letter-spacing:1px}.pill{display:inline-block;margin-top:9px;color:var(--green);border:1px solid var(--line);padding:5px 8px;font-size:10px;border-radius:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.stat,.detail{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:14px}.stat small,.detail small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-bottom:8px}.stat strong{font-size:21px;color:var(--green)}
+.section-title{font-size:12px;letter-spacing:2px;color:var(--green);margin:24px 0 10px}.details{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.detail strong{font-size:13px;overflow-wrap:anywhere}.note{color:#9bb5a4;font-size:11px;line-height:1.6;margin:14px 0 0;padding:12px;border-left:2px solid #b28a35;background:#171509}
+.footer{margin:55px 0 25px;padding:20px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;color:#668273;font-size:10px;letter-spacing:1px}.footer b{color:var(--green)}
+.loading{display:none;height:3px;background:#183522;margin-top:15px;overflow:hidden;border-radius:3px}.loading span{display:block;width:35%;height:100%;background:var(--green);box-shadow:0 0 12px var(--green);animation:load 1s infinite ease-in-out}@keyframes load{from{transform:translateX(-120%)}to{transform:translateX(300%)}}
+@media(max-width:650px){header{height:66px}.status{font-size:9px;padding:7px}.hero{padding:48px 0 22px}.scanner{padding:15px}.inputrow{flex-direction:column}.inputrow button{padding:15px}.profile{grid-template-columns:90px 1fr;padding:14px;gap:13px}.avatar{width:90px;height:90px;font-size:40px}.playername{font-size:19px}.stats{grid-template-columns:repeat(2,1fr)}.details{grid-template-columns:repeat(2,1fr)}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo"><span>⌬</span></div><div>SACHIYA HEX<small>FREE FIRE INTELLIGENCE</small></div></div>
+  <div class="status"><span class="dot"></span> SYSTEM ONLINE</div>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow">[ PLAYER DATA TERMINAL ]</div>
+  <h1>SACHIYA <span>HEX</span></h1>
+  <p class="sub">Enter a Free Fire Player UID to run a profile scan. Explore a cyber-style player dashboard with clearly labelled demonstration data.</p>
+  <div class="scanner">
+    <div class="scan-label"><span>UID INPUT // PLAYER LOOKUP</span><span>SECURE TERMINAL</span></div>
+    <div class="inputrow">
+      <input id="uidInput" type="text" inputmode="numeric" maxlength="20" placeholder="Enter Free Fire UID..." autocomplete="off" aria-label="Free Fire UID">
+      <button id="scanBtn" type="button">SCAN UID ↗</button>
+    </div>
+    <div class="hint">TRY DEMO UID: <a href="#" class="demoLink" data-uid="100001">100001</a> &nbsp;|&nbsp; <a href="#" class="demoLink" data-uid="100002">100002</a> &nbsp;|&nbsp; <a href="#" class="demoLink" data-uid="100003">100003</a></div>
+    <div class="loading" id="loading"><span></span></div>
+    <div id="message" role="status">Awaiting UID input...</div>
+  </div>
+</section>
+<section class="result" id="result" aria-live="polite">
+  <div class="result-head"><h2>⌁ SCAN RESULTS</h2><span class="demo-tag">DEMO DATA · NOT LIVE</span></div>
+  <div class="profile">
+    <div class="avatar" id="avatar">◈</div>
+    <div>
+      <div class="eyebrow" style="font-size:9px">PLAYER IDENTIFIED // DEMO PROFILE</div>
+      <div class="playername" id="playerName">HEX_PLAYER</div>
+      <div class="uid" id="playerUid">UID: 100001</div>
+      <span class="pill" id="region">REGION: INDIA</span>
+      <span class="pill" id="guild">GUILD: HEX SQUAD</span>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>PLAYER LEVEL</small><strong id="level">72</strong></div>
+    <div class="stat"><small>LIKES</small><strong id="likes">12.8K</strong></div>
+    <div class="stat"><small>BR RANK</small><strong id="rank">HEROIC</strong></div>
+    <div class="stat"><small>CS RANK</small><strong id="csrank">MASTER</strong></div>
+  </div>
+  <div class="section-title">// PROFILE DETAILS</div>
+  <div class="details">
+    <div class="detail"><small>GUILD ID</small><strong id="guildId">884201</strong></div>
+    <div class="detail"><small>ACCOUNT CREATED</small><strong id="created">Demo only</strong></div>
+    <div class="detail"><small>LAST LOGIN</small><strong id="lastLogin">Not available</strong></div>
+    <div class="detail"><small>WEAPON FAVOURITE</small><strong id="weapon">SCAR</strong></div>
+    <div class="detail"><small>CHARACTER</small><strong id="character">Alok</strong></div>
+    <div class="detail"><small>PROFILE STATUS</small><strong id="status">Demo profile</strong></div>
+  </div>
+  <div class="section-title">// SCAN NOTICE</div>
+  <p class="note">This is a front-end demo. The profiles and statistics shown here are fictional sample data, not information retrieved from Garena or a real Free Fire account. A UID alone does not provide private account details. Connect a legitimate, authorised API to display verified live fields; unavailable fields should remain unavailable.</p>
+</section>
+</main>
+<footer class="footer"><span>© 2026 <b>SACHIYA HEX</b> // ALL SYSTEMS NOMINAL</span><span>UNOFFICIAL FAN-MADE DEMO · NOT AFFILIATED WITH GARENA</span></footer>
+</div>
+<script>
+const demoProfiles = {
+  "100001": {name:"HEXㅤSHADOW",region:"INDIA",guild:"HEX SQUAD",level:"72",likes:"12.8K",rank:"HEROIC",csrank:"MASTER",guildId:"884201",created:"Demo only",lastLogin:"Not available",weapon:"SCAR",character:"Alok",avatar:"⌬"},
+  "100002": {name:"SACHIYA乂PRO",region:"SINGAPORE",guild:"NIGHT RAIDERS",level:"89",likes:"24.1K",rank:"GRANDMASTER",csrank:"HEROIC",guildId:"772915",created:"Demo only",lastLogin:"Not available",weapon:"M1887",character:"Chrono",avatar:"☠"},
+  "100003": {name:"CYBER々KING",region:"BRAZIL",guild:"CYBER WOLVES",level:"65",likes:"8.6K",rank:"DIAMOND",csrank:"MASTER",guildId:"661304",created:"Demo only",lastLogin:"Not available",weapon:"MP40",character:"K",avatar:"⚡"}
+};
+const $ = id => document.getElementById(id);
+const input=$("uidInput"), button=$("scanBtn"), loading=$("loading"), message=$("message"), result=$("result");
+function scan(){
+  const uid=input.value.trim();
+  result.style.display="none";
+  if(!uid){message.textContent="! Please enter a numeric UID.";input.focus();return;}
+  if(!/^\d{5,20}$/.test(uid)){message.textContent="! UID must contain 5–20 digits.";input.focus();return;}
+  button.disabled=true;loading.style.display="block";message.textContent="INITIALISING SCAN... ACCESSING DEMO DATABASE";
+  window.setTimeout(()=>{
+    const p=demoProfiles[uid];
+    if(!p){message.textContent="× No sample profile found for this UID. Try 100001, 100002 or 100003.";button.disabled=false;loading.style.display="none";return;}
+    $("playerName").textContent=p.name;$("playerUid").textContent="UID: "+uid;
+    $("region").textContent="REGION: "+p.region;$("guild").textContent="GUILD: "+p.guild;
+    $("level").textContent=p.level;$("likes").textContent=p.likes;$("rank").textContent=p.rank;$("csrank").textContent=p.csrank;
+    $("guildId").textContent=p.guildId;$("created").textContent=p.created;$("lastLogin").textContent=p.lastLogin;
+    $("weapon").textContent=p.weapon;$("character").textContent=p.character;$("status").textContent="Demo profile";
+    $("avatar").textContent=p.avatar;
+    loading.style.display="none";button.disabled=false;message.textContent="✓ DEMO SCAN COMPLETE // SAMPLE DATA LOADED";
+    result.style.display="block";result.scrollIntoView({behavior:"smooth",block:"start"});
+  },950);
+}
+button.addEventListener("click",scan);
+input.addEventListener("keydown",e=>{if(e.key==="Enter")scan();});
+document.querySelectorAll(".demoLink").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();input.value=link.dataset.uid;scan();}));
+</script>
+</body>
+</html>
